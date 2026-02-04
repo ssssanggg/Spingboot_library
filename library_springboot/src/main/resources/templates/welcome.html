@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>借阅排行榜</title>
+    <link rel="stylesheet" th:href="@{/css/welcome.css}">
+    <style>
+        .rank-container {
+            margin: 30px auto;
+            width: 80%;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1);
+        }
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .rank-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        .rank-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .rank-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .rank-header {
+            text-align: center;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<center style="color: #fff;font-size: 50px">欢迎使用图书馆管理系统</center>
+
+<div class="rank-container">
+    <h2 class="rank-header">热门图书借阅排行榜</h2>
+    <table class="rank-table" th:if="${not #lists.isEmpty(session.borrowRank)}">
+        <thead>
+        <tr>
+            <th>排名</th>
+            <th>图书名称</th>
+            <th>作者</th>
+            <th>出版社</th>
+            <th>借阅次数</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book,iter : ${session.borrowRank}">
+            <td th:text="${iter.count}">1</td>
+            <td th:text="${book.bookName}">三体</td>
+            <td th:text="${book.bookAuthor}">刘慈欣</td>
+            <td th:text="${book.bookPublisher}">重庆出版社</td>
+            <td th:text="${book.borrowCount}">42</td>
+        </tr>
+        </tbody>
+    </table>
+    <div th:if="${#lists.isEmpty(session.borrowRank)}" class="no-data">
+        暂无借阅数据
+    </div>
+</div>
+
+</body>
+</html>
